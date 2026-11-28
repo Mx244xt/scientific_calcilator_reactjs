@@ -18,6 +18,11 @@ const SINGLE_KEY_MAP: Record<string, KeyAction> = {
   "(": { display: "(", calc: "(" },
   ")": { display: ")", calc: ")" },
   "^": { display: "^(", calc: "^(" },
+  "%": { display: "%", calc: "%" },
+  "!": { display: "!", calc: "!" },
+  // p キーで π（定数）を入力できるようにする
+  p: { display: "π", calc: "π" },
+  P: { display: "π", calc: "π" },
   "=": { display: "=", calc: "=" },
 };
 

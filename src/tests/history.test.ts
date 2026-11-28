@@ -76,3 +76,29 @@ describe("loadHistory / saveHistory / clearStoredHistory", () => {
     expect(() => clearStoredHistory(null)).not.toThrow();
   });
 });
+
+import { toggleFavorite, filterHistory } from "../lib/history";
+
+describe("toggleFavorite / filterHistory（第2段階）", () => {
+  it("お気に入りを切り替えられる（他は不変）", () => {
+    const list = [entry(1), entry(2)];
+    const next = toggleFavorite(list, 2);
+    expect(next[1].favorite).toBe(true);
+    expect(next[0].favorite).toBeUndefined();
+    expect(toggleFavorite(next, 2)[1].favorite).toBe(false);
+  });
+  it("検索語で式・結果を絞り込める", () => {
+    const list = [entry(1), entry(2), entry(3)];
+    expect(filterHistory(list, "3×2", false).map((e) => e.createdAt)).toEqual([3]);
+    expect(filterHistory(list, "4", false).map((e) => e.createdAt)).toEqual([2]);
+    expect(filterHistory(list, "", false)).toHaveLength(3);
+  });
+  it("お気に入りのみ表示できる", () => {
+    const list = toggleFavorite([entry(1), entry(2)], 1);
+    expect(filterHistory(list, "", true).map((e) => e.createdAt)).toEqual([1]);
+  });
+  it("favorite を含む保存データも読み戻せる", () => {
+    const fav = { ...entry(1), favorite: true };
+    expect(parseHistory(JSON.stringify([fav]))).toEqual([fav]);
+  });
+});

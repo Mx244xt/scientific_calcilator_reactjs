@@ -27,7 +27,7 @@ type Props = {
 const HomeScreen = ({ themeMode, onThemeModeChange, buttonStyle, onButtonStyleChange }: Props) => {
   const theme = useTheme();
   const { mainButtonObj, subButtonObj } = calcProperties();
-  const { setState, isAlt, displaytexts, history, clearHistory, reuseHistory } = useBttonAction();
+  const { setState, isAlt, displaytexts, history, clearHistory, reuseHistory, toggleHistoryFavorite, shareHistoryEntry } = useBttonAction();
 
   // 物理キーボードからの入力をボタン操作と同じ setState に流す
   useEffect(() => {
@@ -129,7 +129,7 @@ const HomeScreen = ({ themeMode, onThemeModeChange, buttonStyle, onButtonStyleCh
             </div>
           ))}
         </div>
-        <HistoryPanel history={history} onReuse={reuseHistory} onClear={clearHistory} />
+        <HistoryPanel history={history} onReuse={reuseHistory} onClear={clearHistory} onToggleFavorite={toggleHistoryFavorite} onShare={shareHistoryEntry} />
         <UnitConverter />
         <GraphPanel />
       </div >
