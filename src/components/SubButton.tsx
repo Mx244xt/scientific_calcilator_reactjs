@@ -17,7 +17,8 @@ const SubButton = ({ setState, isAlt, buttonText, displayText, calcText, bgColor
         <p className={`h-5 ${subLabelClass('green', !!calcText.topRightText)}`} >{buttonText.topRightText}</p>
       </div>
       <button
-        className={`flex justify-center items-center w-16 h-8 ${surfaceClass} rounded ${!calcText.mainText && "opacity-70"}`}
+        aria-label={buttonText.mainText}
+        className={`flex justify-center items-center w-16 h-8 ${surfaceClass} rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${!calcText.mainText && "opacity-70"}`}
         onClick={() => isAlt
           ? setState &&
           calcText.mainText &&
