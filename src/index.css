@@ -22,3 +22,9 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
 }
+
+/* ダーク時は背景画像を消して黒背景にする（テーマは App が body[data-theme] で伝える） */
+body[data-theme="dark"] {
+  background-image: none;
+  background-color: #000;
+}
