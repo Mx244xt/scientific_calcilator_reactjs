@@ -9,11 +9,20 @@ import {
   loadThemeMode,
   saveThemeMode,
 } from "./lib/theme";
+import {
+  ButtonStyleMode,
+  loadButtonStyleMode,
+  saveButtonStyleMode,
+} from "./lib/buttonStyle";
 
 function App() {
   // テーマモードは App が保持し、localStorage に保存して再訪時に復元する
   const [mode, setMode] = useState<ThemeMode>(() => loadThemeMode());
   const theme = useMemo(() => createAppTheme(mode), [mode]);
+  // ボタンスタイル（クラシック / フラット）も同様に App が保持し保存する
+  const [buttonStyle, setButtonStyle] = useState<ButtonStyleMode>(() =>
+    loadButtonStyleMode()
+  );
 
   useEffect(() => {
     saveThemeMode(mode);
@@ -21,13 +30,24 @@ function App() {
     document.body.dataset.theme = mode;
   }, [mode]);
 
+  useEffect(() => {
+    saveButtonStyleMode(buttonStyle);
+  }, [buttonStyle]);
+
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Routes>
         <Route
           path="/"
-          element={<HomeScreen themeMode={mode} onThemeModeChange={setMode} />}
+          element={
+            <HomeScreen
+              themeMode={mode}
+              onThemeModeChange={setMode}
+              buttonStyle={buttonStyle}
+              onButtonStyleChange={setButtonStyle}
+            />
+          }
         />
       </Routes>
     </ThemeProvider>

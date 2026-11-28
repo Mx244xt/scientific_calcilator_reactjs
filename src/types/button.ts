@@ -1,6 +1,9 @@
 
+import { ButtonStyleMode } from "../lib/buttonStyle";
+
 export type ButtonProps = {
   isAlt?: boolean;
+  buttonStyle?: ButtonStyleMode;
   setState?: (display: string, calc: string) => void;
   buttonText: {
     mainText: string;
