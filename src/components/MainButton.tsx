@@ -1,11 +1,12 @@
 import { useTheme } from '@mui/material/styles';
 import { ButtonProps } from '../types/button';
+import { mainButtonSurfaceClass, mainSubLabelClass } from '../lib/buttonStyle';
 
-const MainButton = ({ setState, isAlt, buttonText, displayText, calcText, fontSize }: ButtonProps) => {
+const MainButton = ({ setState, isAlt, buttonText, displayText, calcText, fontSize, buttonStyle = 'classic' }: ButtonProps) => {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
   return (
-    <button className={`relative flex justify-center items-center w-16 h-12 mt-2 rounded font-medium ${isDark ? 'bg-gradient-to-b from-[#4b5563] to-[#111827]' : 'bg-gradient-to-b from-[#656565] to-[#232323]'}`}
+    <button className={`relative flex justify-center items-center w-16 h-12 mt-2 rounded font-medium ${mainButtonSurfaceClass(buttonStyle, isDark)}`}
       onClick={() => isAlt
         ? setState &&
         calcText.mainText &&
@@ -16,11 +17,11 @@ const MainButton = ({ setState, isAlt, buttonText, displayText, calcText, fontSi
         displayText.topText &&
         setState(displayText.topText, calcText.topText)
       }>
-      <p className={`absolute top-0 right-1 text-orange-500 text-xs ${!calcText.topText && "opacity-25"}`}>{buttonText.topText}</p>
+      <p className={`absolute top-0 right-1 ${mainSubLabelClass('orange', !!calcText.topText)}`}>{buttonText.topText}</p>
       <div className='flex justify-center items-center'>
         <p className={`text-white ${fontSize ? fontSize : 'text-2xl'} font-medium ${!calcText.mainText && "opacity-25"}`}>{buttonText.mainText}</p>
       </div>
-      <p className={`absolute bottom-0 right-1 text-xs text-green-500 ${!calcText.bottomText && "opacity-25"}`}>{buttonText.bottomText}</p>
+      <p className={`absolute bottom-0 right-1 ${mainSubLabelClass('green', !!calcText.bottomText)}`}>{buttonText.bottomText}</p>
     </ button>
   )
 }
