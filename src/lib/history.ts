@@ -11,6 +11,8 @@ export type CalcHistoryEntry = {
   result: string;
   /** 保存日時（epoch ミリ秒） */
   createdAt: number;
+  /** お気に入り（任意。旧データには無い） */
+  favorite?: boolean;
 };
 
 export const HISTORY_STORAGE_KEY = "scientific-calculator-history-v1";
@@ -49,7 +51,8 @@ const isValidEntry = (value: unknown): value is CalcHistoryEntry => {
     typeof entry.expression === "string" &&
     typeof entry.calcExpression === "string" &&
     typeof entry.result === "string" &&
-    typeof entry.createdAt === "number"
+    typeof entry.createdAt === "number" &&
+    (entry.favorite === undefined || typeof entry.favorite === "boolean")
   );
 };
 
@@ -93,4 +96,33 @@ export const clearStoredHistory = (storage: StorageLike | null = defaultStorage(
   } catch {
     // 同上
   }
+};
+
+/** 指定した履歴のお気に入り状態を切り替えた新しい配列を返す */
+export const toggleFavorite = (
+  list: CalcHistoryEntry[],
+  createdAt: number
+): CalcHistoryEntry[] => {
+  return list.map((entry) =>
+    entry.createdAt === createdAt
+      ? { ...entry, favorite: !entry.favorite }
+      : entry
+  );
+};
+
+/** 検索語（式・結果の部分一致）とお気に入り条件で履歴を絞り込む */
+export const filterHistory = (
+  list: CalcHistoryEntry[],
+  query: string,
+  favoritesOnly: boolean
+): CalcHistoryEntry[] => {
+  const q = query.trim().toLowerCase();
+  return list.filter((entry) => {
+    if (favoritesOnly && !entry.favorite) return false;
+    if (!q) return true;
+    return (
+      entry.expression.toLowerCase().includes(q) ||
+      entry.result.toLowerCase().includes(q)
+    );
+  });
 };
