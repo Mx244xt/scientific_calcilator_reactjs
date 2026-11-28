@@ -18,6 +18,9 @@ const Disply = ({ displayText }: Props) => {
   const isDark = theme.palette.mode === "dark";
   return (
     <Box
+      role="status"
+      aria-live="polite"
+      aria-label="計算式と結果"
       id="disp"
       sx={{
         width: "100%",

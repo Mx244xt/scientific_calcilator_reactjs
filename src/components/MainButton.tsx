@@ -6,7 +6,7 @@ const MainButton = ({ setState, isAlt, buttonText, displayText, calcText, fontSi
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
   return (
-    <button className={`relative flex justify-center items-center w-16 h-12 mt-2 rounded font-medium ${mainButtonSurfaceClass(buttonStyle, isDark)}`}
+    <button aria-label={buttonText.mainText} className={`relative flex justify-center items-center w-16 h-12 mt-2 rounded font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${mainButtonSurfaceClass(buttonStyle, isDark)}`}
       onClick={() => isAlt
         ? setState &&
         calcText.mainText &&
