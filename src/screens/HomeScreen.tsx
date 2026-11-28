@@ -3,13 +3,39 @@ import MainButton from '../components/MainButton';
 import SubButton from '../components/SubButton';
 import { ButtonProps } from '../types/button';
 import Header from '../components/Header';
+import { useEffect } from 'react';
 import calcProperties from '../lib/calcProperties';
 import useBttonAction from '../hooks/useBttonAction';
 import CustomizedSwitches from '../components/CustomizedSwitches';
+import HistoryPanel from '../components/HistoryPanel';
+import { mapKeyboardKey } from '../lib/keyboard';
 
 const HomeScreen = () => {
   const { mainButtonObj, subButtonObj } = calcProperties();
-  const { setState, isAlt, displaytexts } = useBttonAction();
+  const { setState, isAlt, displaytexts, history, clearHistory, reuseHistory } = useBttonAction();
+
+  // 物理キーボードからの入力をボタン操作と同じ setState に流す
+  useEffect(() => {
+    const handler = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const mapped = mapKeyboardKey(event.key);
+      if (!mapped) return;
+      event.preventDefault();
+      setState(mapped.display, mapped.calc);
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  });
 
   return (
     <div className='flex justify-center mt-2 lg:mt-10 lg:mb-10 w-auto h-auto rounded-3xl bg-gray-900'>
@@ -55,6 +81,7 @@ const HomeScreen = () => {
             </div>
           ))}
         </div>
+        <HistoryPanel history={history} onReuse={reuseHistory} onClear={clearHistory} />
       </div >
     </div >
   )

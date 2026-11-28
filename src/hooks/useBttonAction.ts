@@ -1,6 +1,13 @@
 import { useState } from "react";
 import reversePolishNotaion from "../lib/reversePolishNotaion";
 import rpnCalculation from "../lib/rpnCalculation";
+import {
+  appendHistory,
+  clearStoredHistory,
+  loadHistory,
+  saveHistory,
+  CalcHistoryEntry,
+} from "../lib/history";
 
 const useBttonAction = () => {
   const [displaytexts, setDisplaytexts] = useState<string[][]>([[]]);
@@ -10,6 +17,30 @@ const useBttonAction = () => {
   const [dispHistory, setDispHistory] = useState<string[][]>([[]]);
   const [calcHistory, setCalcHistory] = useState<string[][]>([[]]);
   const [count, setCount] = useState<number>(0);
+  // パネル表示用の計算履歴（localStorage に永続化される）
+  const [history, setHistory] = useState<CalcHistoryEntry[]>(() => loadHistory());
+
+  const clearHistory = () => {
+    setHistory([]);
+    clearStoredHistory();
+  };
+
+  // 履歴の式を現在の入力行に戻して再利用する。
+  // 計算エンジンはトークンを join してから解釈するので、
+  // 式全体を1トークンとして戻してもボタン入力と同じ結果になる。
+  const reuseHistory = (entry: CalcHistoryEntry) => {
+    setIsAlt(true);
+    setDisplaytexts(
+      displaytexts.map((_items, _i, _array) =>
+        _i === _array.length - 1 ? [entry.expression] : _items
+      )
+    );
+    setCalcTexts(
+      calcTexts.map((_items, _i, _array) =>
+        _i === _array.length - 1 ? [entry.calcExpression] : _items
+      )
+    );
+  };
   const setState = (display: string, calc: string) => {
     setIsAlt(true);
     switch (calc) {
@@ -93,6 +124,18 @@ const useBttonAction = () => {
               setDisplaytexts([...displaytexts, ["=" + result.toString()], []]);
               setCalcTexts([...calcTexts, ["=" + result.toString()], []]);
               setAns(result.toString());
+              const entry: CalcHistoryEntry = {
+                expression: displaytexts[displaytexts.length - 1].join(""),
+                calcExpression: calcTexts[calcTexts.length - 1].join(""),
+                result: result.toString(),
+                createdAt: Date.now(),
+              };
+              // 空の式（結果だけの確定）は履歴に残さない
+              if (entry.calcExpression !== "") {
+                const nextHistory = appendHistory(history, entry);
+                setHistory(nextHistory);
+                saveHistory(nextHistory);
+              }
               return;
             }
           }
@@ -108,7 +151,7 @@ const useBttonAction = () => {
         break;
     }
   };
-  return { setState, isAlt, displaytexts }
+  return { setState, isAlt, displaytexts, history, clearHistory, reuseHistory }
 };
 
 export default useBttonAction;
