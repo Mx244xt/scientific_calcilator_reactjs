@@ -1,6 +1,7 @@
 import { useState } from "react";
 import reversePolishNotaion from "../lib/reversePolishNotaion";
 import rpnCalculation from "../lib/rpnCalculation";
+import { CALCULATION_ERROR_DISPLAY } from "../lib/format";
 import {
   appendHistory,
   clearStoredHistory,
@@ -140,7 +141,7 @@ const useBttonAction = () => {
             }
           }
           setCalcTexts([...calcTexts, []])
-          setDisplaytexts([...displaytexts, ["=Calcilation error"], []]);
+          setDisplaytexts([...displaytexts, [CALCULATION_ERROR_DISPLAY], []]);
         } catch (error) {
           console.error(error);
         }

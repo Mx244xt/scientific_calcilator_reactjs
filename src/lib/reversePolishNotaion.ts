@@ -29,7 +29,7 @@ const reversePolishNotaion = (formula: string) => {
 
       for (let key in operateTable) {
         const chack = formula.slice(-1);
-        if (chack === key && chack !== ")" && chack !== "π") { throw new Error("末尾の演算子は無効です。(Trailing operators are invalid.)") }
+        if (chack === key && ![")", "π", "τ", "φ"].includes(chack)) { throw new Error("末尾の演算子は無効です。(Trailing operators are invalid.)") }
         if (formula.indexOf(key) === 0) {
           operator = key;
           formula = formula.substring(key.length);
