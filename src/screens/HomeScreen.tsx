@@ -8,9 +8,18 @@ import calcProperties from '../lib/calcProperties';
 import useBttonAction from '../hooks/useBttonAction';
 import CustomizedSwitches from '../components/CustomizedSwitches';
 import HistoryPanel from '../components/HistoryPanel';
+import UnitConverter from '../components/UnitConverter';
 import { mapKeyboardKey } from '../lib/keyboard';
+import { ThemeMode } from '../lib/theme';
+import { useTheme } from '@mui/material/styles';
 
-const HomeScreen = () => {
+type Props = {
+  themeMode: ThemeMode;
+  onThemeModeChange: (mode: ThemeMode) => void;
+};
+
+const HomeScreen = ({ themeMode, onThemeModeChange }: Props) => {
+  const theme = useTheme();
   const { mainButtonObj, subButtonObj } = calcProperties();
   const { setState, isAlt, displaytexts, history, clearHistory, reuseHistory } = useBttonAction();
 
@@ -38,9 +47,12 @@ const HomeScreen = () => {
   });
 
   return (
-    <div className='flex justify-center mt-2 lg:mt-10 lg:mb-10 w-auto h-auto rounded-3xl bg-gray-900'>
-      <div className='flex flex-col justify-center m-5 mt-7 p-5 pt-2 pb-2 w-96 h-auto bg-black'>
-        <CustomizedSwitches />
+    <div
+      className='flex justify-center mt-2 lg:mt-10 lg:mb-10 w-auto h-auto rounded-3xl'
+      style={{ backgroundColor: theme.palette.background.default }}
+    >
+      <div className='flex flex-col justify-center m-5 mt-7 p-5 pt-2 pb-2 w-96 h-auto bg-black rounded-3xl'>
+        <CustomizedSwitches mode={themeMode} onModeChange={onThemeModeChange} />
         <Header />
         <div className='flex justify-center'>
           <Disply displayText={displaytexts} />
@@ -82,6 +94,7 @@ const HomeScreen = () => {
           ))}
         </div>
         <HistoryPanel history={history} onReuse={reuseHistory} onClear={clearHistory} />
+        <UnitConverter />
       </div >
     </div >
   )

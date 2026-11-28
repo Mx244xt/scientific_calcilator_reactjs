@@ -1,3 +1,7 @@
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
 import { CalcHistoryEntry } from "../lib/history";
 
 type Props = {
@@ -9,44 +13,62 @@ type Props = {
 /**
  * 計算履歴パネル。
  * 各行をクリックすると、その式を入力欄に戻して再利用できる。
+ * MUI コンポーネントで構成し、ライト/ダークテーマが適用されるようにしている。
  */
 const HistoryPanel = ({ history, onReuse, onClear }: Props) => {
   return (
-    <div className="w-full mt-4 p-3 bg-gray-800 rounded-xl" data-testid="history-panel">
-      <div className="flex flex-row justify-between items-center mb-2">
-        <p className="text-white text-sm font-medium">計算履歴</p>
-        <button
+    <Paper sx={{ width: "100%", mt: 2, p: 1.5 }} data-testid="history-panel">
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+          mb: 1,
+        }}
+      >
+        <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+          計算履歴
+        </Typography>
+        <Button
           type="button"
+          size="small"
+          color="error"
+          variant="outlined"
           onClick={onClear}
           disabled={history.length === 0}
-          className="text-xs text-red-300 border border-red-300 rounded px-2 py-1 disabled:opacity-40"
         >
           全消去
-        </button>
-      </div>
+        </Button>
+      </Box>
       {history.length === 0 ? (
-        <p className="text-gray-400 text-xs">まだ履歴がありません。計算するとここに残ります。</p>
+        <Typography variant="caption" color="text.secondary">
+          まだ履歴がありません。計算するとここに残ります。
+        </Typography>
       ) : (
-        <ul className="max-h-40 overflow-auto">
+        <Box component="ul" sx={{ maxHeight: "10rem", overflow: "auto", m: 0, p: 0, listStyle: "none" }}>
           {history.map((entry, i) => (
             <li key={`${entry.createdAt}-${i}`}>
-              <button
+              <Button
                 type="button"
+                fullWidth
                 onClick={() => onReuse(entry)}
                 title="クリックでこの式を再利用"
-                className="w-full text-left py-1 px-2 rounded hover:bg-gray-700"
+                sx={{ justifyContent: "flex-start", textTransform: "none", py: 0.5, px: 1 }}
               >
-                <span className="text-gray-200 break-all">{entry.expression}</span>
-                <span className="text-lime-300 break-all"> ={entry.result}</span>
-              </button>
+                <span style={{ wordBreak: "break-all", textAlign: "left" }}>
+                  {entry.expression}
+                  <span style={{ color: "#65a30d" }}> ={entry.result}</span>
+                </span>
+              </Button>
             </li>
           ))}
-        </ul>
+        </Box>
       )}
-      <p className="text-gray-500 text-[11px] mt-2">
+      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
         キーボード入力対応：数字・四則演算・括弧、Enter=計算、Backspace=BS、Esc=CLR
-      </p>
-    </div>
+      </Typography>
+    </Paper>
   );
 };
 

@@ -1,8 +1,11 @@
+import { useTheme } from '@mui/material/styles';
 import { ButtonProps } from '../types/button';
 
 const MainButton = ({ setState, isAlt, buttonText, displayText, calcText, fontSize }: ButtonProps) => {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
-    <button className='relative flex justify-center items-center w-16 h-12 mt-2 rounded font-medium bg-gradient-to-b from-[#656565] to-[#232323]'
+    <button className={`relative flex justify-center items-center w-16 h-12 mt-2 rounded font-medium ${isDark ? 'bg-gradient-to-b from-[#4b5563] to-[#111827]' : 'bg-gradient-to-b from-[#656565] to-[#232323]'}`}
       onClick={() => isAlt
         ? setState &&
         calcText.mainText &&

@@ -2,7 +2,7 @@ import { styled } from '@mui/material/styles';
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
-import { useEffect, useState } from 'react';
+import { ThemeMode } from '../lib/theme';
 
 const MaterialUISwitch = styled(Switch)(({ theme }) => ({
   width: 62,
@@ -51,24 +51,31 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
   },
 }));
 
-export default function CustomizedSwitches() {
-  const [isNight, setIsNight] = useState<boolean>(false);
-  useEffect(() => {
-    const element = document.querySelector('body')! as HTMLBodyElement;
-    const disply = document.getElementById('disp')! as HTMLElement;
-    if (isNight) {
-      element.style.background = 'none #000';
-      disply.className = "w-full h-40 p-3 bg-black text-white rounded-xl overflow-auto border border-white";
-    } else {
-      element.style.background = '';
-      disply.className = "w-full h-40 p-3 bg-lime-100 text-black rounded-xl overflow-auto";
-    }
-  }, [isNight])
+type Props = {
+  mode: ThemeMode;
+  onModeChange: (mode: ThemeMode) => void;
+};
+
+/**
+ * ダークモード切替スイッチ。
+ * 以前はこのコンポーネントが DOM を直接操作して背景と表示部だけを変えていたが、
+ * 現在は ThemeProvider 経由でアプリ全体のテーマを切り替える（状態は App が保持し、
+ * localStorage に保存される）。
+ */
+export default function CustomizedSwitches({ mode, onModeChange }: Props) {
+  const isDark = mode === 'dark';
   return (
     <FormGroup>
       <FormControlLabel
-        control={<MaterialUISwitch name='toggle' checked={isNight} onChange={() => setIsNight(!isNight)} />}
-        label="MUI switch"
+        sx={{ color: '#fff' }}
+        control={
+          <MaterialUISwitch
+            name='toggle'
+            checked={isDark}
+            onChange={() => onModeChange(isDark ? 'light' : 'dark')}
+          />
+        }
+        label="ダークモード"
       />
     </FormGroup>
   );
