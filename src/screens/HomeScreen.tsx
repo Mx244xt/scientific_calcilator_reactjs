@@ -9,6 +9,7 @@ import useBttonAction from '../hooks/useBttonAction';
 import CustomizedSwitches from '../components/CustomizedSwitches';
 import HistoryPanel from '../components/HistoryPanel';
 import UnitConverter from '../components/UnitConverter';
+import GraphPanel from '../components/GraphPanel';
 import { mapKeyboardKey } from '../lib/keyboard';
 import { ThemeMode } from '../lib/theme';
 import { useTheme } from '@mui/material/styles';
@@ -95,6 +96,7 @@ const HomeScreen = ({ themeMode, onThemeModeChange }: Props) => {
         </div>
         <HistoryPanel history={history} onReuse={reuseHistory} onClear={clearHistory} />
         <UnitConverter />
+        <GraphPanel />
       </div >
     </div >
   )
