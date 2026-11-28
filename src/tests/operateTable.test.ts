@@ -129,3 +129,24 @@ describe("オペラントテーブル", () => {
     });
   })
 });
+describe("第2段階で追加した関数・定数", () => {
+  it("双曲線関数が登録されている", () => {
+    expect(operateTable["sinh"].fn(1, 0)).toBeCloseTo(Math.sinh(1), 10);
+    expect(operateTable["cosh"].fn(1, 0)).toBeCloseTo(Math.cosh(1), 10);
+    expect(operateTable["tanh"].fn(1, 0)).toBeCloseTo(Math.tanh(1), 10);
+    expect(operateTable["asinh"].fn(1, 0)).toBeCloseTo(Math.asinh(1), 10);
+    expect(operateTable["acosh"].fn(2, 0)).toBeCloseTo(Math.acosh(2), 10);
+    expect(operateTable["atanh"].fn(0.5, 0)).toBeCloseTo(Math.atanh(0.5), 10);
+  });
+  it("定数 τ（2π）と φ（黄金比）が登録されている", () => {
+    expect(operateTable["τ"].fn(0, 0)).toBeCloseTo(Math.PI * 2, 12);
+    expect(operateTable["φ"].fn(0, 0)).toBeCloseTo(1.618033988749895, 12);
+  });
+  it("rand は 0以上1未満を返す", () => {
+    for (let i = 0; i < 20; i++) {
+      const v = operateTable["rand"].fn(0, 0);
+      expect(v).toBeGreaterThanOrEqual(0);
+      expect(v).toBeLessThan(1);
+    }
+  });
+});

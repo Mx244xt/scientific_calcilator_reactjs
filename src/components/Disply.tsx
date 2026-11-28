@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import { useTheme } from "@mui/material/styles";
+import { formatExpression } from "../lib/format";
 
 type Props = {
   displayText: string[][];
@@ -31,15 +32,13 @@ const Disply = ({ displayText }: Props) => {
       }}
     >
       {displayText.map((items, i) => {
+        // 行内のトークンを連結し、数値に桁区切りを入れて表示する（長い式は折り返し＋スクロール）
+        const line = formatExpression(items.join(""));
         return (
           <div key={i} className="flex flex-wrap">
-            {items.map((item, j) => {
-              return (
-                <div key={j} ref={scrollBottomRef} className="">
-                  <p className="text-3xl break-all">{item}</p>
-                </div>
-              )
-            })}
+            <div ref={i === displayText.length - 1 ? scrollBottomRef : undefined} className="">
+              <p className="text-3xl break-all">{line}</p>
+            </div>
           </div>)
       })}
     </Box>

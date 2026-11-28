@@ -32,6 +32,51 @@ const operateTable: OperateKeyType = {
     Priority: 13, Type: "op", Arity: 2, Associative_law: "L",
     fn: (L: number, R: number) => { return L / R; }
   },
+  //双曲線正弦
+  'sinh': {
+    Priority: 18, Type: "op", Arity: 1, Associative_law: "L",
+    fn: (L: number) => { return sinh(L); }
+  },
+  //双曲線余弦
+  'cosh': {
+    Priority: 18, Type: "op", Arity: 1, Associative_law: "L",
+    fn: (L: number) => { return cosh(L); }
+  },
+  //双曲線正接
+  'tanh': {
+    Priority: 18, Type: "op", Arity: 1, Associative_law: "L",
+    fn: (L: number) => { return tanh(L); }
+  },
+  //逆双曲線正弦
+  'asinh': {
+    Priority: 18, Type: "op", Arity: 1, Associative_law: "L",
+    fn: (L: number) => { return Math.asinh(L); }
+  },
+  //逆双曲線余弦
+  'acosh': {
+    Priority: 18, Type: "op", Arity: 1, Associative_law: "L",
+    fn: (L: number) => { return Math.acosh(L); }
+  },
+  //逆双曲線正接
+  'atanh': {
+    Priority: 18, Type: "op", Arity: 1, Associative_law: "L",
+    fn: (L: number) => { return Math.atanh(L); }
+  },
+  //円周率の2倍（タウ）
+  'τ': {
+    Priority: 18, Type: "op", Arity: 0, Associative_law: "",
+    fn: () => { return Math.PI * 2; }
+  },
+  //黄金比
+  'φ': {
+    Priority: 18, Type: "op", Arity: 0, Associative_law: "",
+    fn: () => { return (1 + Math.sqrt(5)) / 2; }
+  },
+  //乱数（0以上1未満）
+  'rand': {
+    Priority: 18, Type: "op", Arity: 0, Associative_law: "",
+    fn: () => { return Math.random(); }
+  },
   //正弦
   'sin': {
     Priority: 18, Type: "op", Arity: 1, Associative_law: "L",
