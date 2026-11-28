@@ -1,7 +1,11 @@
 import { useState } from "react";
 import reversePolishNotaion from "../lib/reversePolishNotaion";
 import rpnCalculation from "../lib/rpnCalculation";
+import { CALCULATION_ERROR_DISPLAY } from "../lib/format";
+import { buildShareUrl } from "../lib/share";
+import { parseSharedExpression } from "../lib/share";
 import {
+  toggleFavorite,
   appendHistory,
   clearStoredHistory,
   loadHistory,
@@ -10,8 +14,23 @@ import {
 } from "../lib/history";
 
 const useBttonAction = () => {
-  const [displaytexts, setDisplaytexts] = useState<string[][]>([[]]);
-  const [calcTexts, setCalcTexts] = useState<string[][]>([[]]);
+  // URL パラメータ（?expr=...&disp=...）で共有された式があれば初期入力として復元する
+  const shared = (() => {
+    try {
+      if (typeof window !== "undefined") {
+        return parseSharedExpression(window.location.search);
+      }
+    } catch {
+      // 復元できなくても通常起動する
+    }
+    return null;
+  })();
+  const [displaytexts, setDisplaytexts] = useState<string[][]>(
+    shared ? [[shared.expression]] : [[]]
+  );
+  const [calcTexts, setCalcTexts] = useState<string[][]>(
+    shared ? [[shared.calcExpression]] : [[]]
+  );
   const [isAlt, setIsAlt] = useState<boolean>(true);
   const [ans, setAns] = useState<string>();
   const [dispHistory, setDispHistory] = useState<string[][]>([[]]);
@@ -19,6 +38,27 @@ const useBttonAction = () => {
   const [count, setCount] = useState<number>(0);
   // パネル表示用の計算履歴（localStorage に永続化される）
   const [history, setHistory] = useState<CalcHistoryEntry[]>(() => loadHistory());
+
+  const toggleHistoryFavorite = (entry: CalcHistoryEntry) => {
+    const nextHistory = toggleFavorite(history, entry.createdAt);
+    setHistory(nextHistory);
+    saveHistory(nextHistory);
+  };
+
+  // 履歴の式を URL パラメータ形式にしてクリップボードへコピーする（軽量な共有）
+  const shareHistoryEntry = (entry: CalcHistoryEntry) => {
+    try {
+      const url = buildShareUrl(window.location.href, {
+        calcExpression: entry.calcExpression,
+        expression: entry.expression,
+      });
+      if (navigator.clipboard) {
+        void navigator.clipboard.writeText(url);
+      }
+    } catch {
+      // コピーできなくても計算自体は継続できるので無視する
+    }
+  };
 
   const clearHistory = () => {
     setHistory([]);
@@ -140,7 +180,7 @@ const useBttonAction = () => {
             }
           }
           setCalcTexts([...calcTexts, []])
-          setDisplaytexts([...displaytexts, ["=Calcilation error"], []]);
+          setDisplaytexts([...displaytexts, [CALCULATION_ERROR_DISPLAY], []]);
         } catch (error) {
           console.error(error);
         }
@@ -151,7 +191,7 @@ const useBttonAction = () => {
         break;
     }
   };
-  return { setState, isAlt, displaytexts, history, clearHistory, reuseHistory }
+  return { setState, isAlt, displaytexts, history, clearHistory, reuseHistory, toggleHistoryFavorite, shareHistoryEntry }
 };
 
 export default useBttonAction;

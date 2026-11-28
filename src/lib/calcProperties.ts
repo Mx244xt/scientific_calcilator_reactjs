@@ -290,6 +290,34 @@ const calcProperties = () => {
           //TODO topLeftText: "time"
         },
       }
+    ],
+    // S 5列目（第2段階で追加：双曲線関数・定数・乱数）
+    [
+      {
+        buttonText: { mainText: "sinh" },
+        displayText: { mainText: "sinh(" },
+        calcText: { mainText: "sinh(" },
+      },
+      {
+        buttonText: { mainText: "cosh" },
+        displayText: { mainText: "cosh(" },
+        calcText: { mainText: "cosh(" },
+      },
+      {
+        buttonText: { mainText: "tanh" },
+        displayText: { mainText: "tanh(" },
+        calcText: { mainText: "tanh(" },
+      },
+      {
+        buttonText: { mainText: "τ" },
+        displayText: { mainText: "τ" },
+        calcText: { mainText: "τ" },
+      },
+      {
+        buttonText: { mainText: "rand" },
+        displayText: { mainText: "rand" },
+        calcText: { mainText: "rand" },
+      },
     ]
   ];
 

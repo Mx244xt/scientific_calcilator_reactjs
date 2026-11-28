@@ -34,3 +34,14 @@ describe("mapKeyboardKey", () => {
     expect(mapKeyboardKey("Shift")).toBeNull();
   });
 });
+
+describe("第2段階で追加したキー", () => {
+  it("% と ! が対応する", () => {
+    expect(mapKeyboardKey("%")).toEqual({ display: "%", calc: "%" });
+    expect(mapKeyboardKey("!")).toEqual({ display: "!", calc: "!" });
+  });
+  it("p / P で π を入力できる", () => {
+    expect(mapKeyboardKey("p")).toEqual({ display: "π", calc: "π" });
+    expect(mapKeyboardKey("P")).toEqual({ display: "π", calc: "π" });
+  });
+});
