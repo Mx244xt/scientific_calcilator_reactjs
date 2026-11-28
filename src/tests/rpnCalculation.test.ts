@@ -1,6 +1,6 @@
 import rpnCalculatioion, { fnSplitOperator } from '../lib/rpnCalculation'
 
-describe.skip("逆ポーランド → 中置記法", () => {
+describe("逆ポーランド → 中置記法", () => {
   test("計算", () => {
     expect(rpnCalculatioion("3 0 /")).toBe(undefined);
     expect(rpnCalculatioion("0 0 /")).toBe(undefined);
@@ -11,14 +11,14 @@ describe.skip("逆ポーランド → 中置記法", () => {
     expect(rpnCalculatioion("4 2 - 16 √ * 2 e in /")).toBe(4);
     expect(rpnCalculatioion("5 3 + π 4 / sin / π 6 / cos -")).toBe(582.628336982);
   });
-  test.skip('タイプ変換', () => {
+  test('タイプ変換', () => {
     expect(fnSplitOperator("0", [])).toStrictEqual([{ "value": "0", "type": "num" }]);
     expect(fnSplitOperator("1", [])).toStrictEqual([{ "value": "1", "type": "num" }]);
     expect(fnSplitOperator("100000", [])).toStrictEqual([{ "value": "100000", "type": "num" }]);
     expect(fnSplitOperator("(", [])).toStrictEqual([{ "value": "(", "type": "state" }]);
     expect(fnSplitOperator(")", [])).toStrictEqual([{ "value": ")", "type": "state" }]);
     expect(fnSplitOperator("sin", [])).toStrictEqual([{ "value": "sin", "type": "op" }]);
-    expect(fnSplitOperator("3√", [])).toStrictEqual([{ "value": "3√", "type": "op" }]);
+    expect(fnSplitOperator("3√", [])).toStrictEqual([{ "value": "3", "type": "num" }, { "value": "√", "type": "op" }]);
     expect(fnSplitOperator("#", [])).toStrictEqual([{ "value": "#", "type": "op" }]);
   });
 });
